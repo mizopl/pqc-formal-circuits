@@ -1,6 +1,8 @@
 # pqc-formal-circuits
 
-<sub><b>we*</b> = one independent researcher (<a href="https://github.com/mizopl">@mizopl</a>) + AI coding agents + deterministic verifiers · ORCID: <a href="https://orcid.org/0009-0006-0288-4294">0009-0006-0288-4294</a> · MIT License</sub>
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25104437.svg)](https://doi.org/10.5281/zenodo.25104437)
+
+<sub><b>we*</b> = one independent researcher (<a href="https://github.com/mizopl">@mizopl</a>) + AI coding agents + deterministic verifiers · ORCID: <a href="https://orcid.org/0009-0006-0288-4294">0009-0006-0288-4294</a> · DOI: <a href="https://doi.org/10.5281/zenodo.25104437">10.5281/zenodo.25104437</a> · MIT License</sub>
 
 Machine-checked (`Lean 4.36.0`, zero Mathlib, `0 sorryAx`, `0 native_decide`, `0 ofReduceBool`, `0` custom axioms) low-`AND` (multiplicative complexity, `MC`) and low-`AND`-depth (`AD`) Boolean XAG circuits, exact complexity lower bounds, and a universal parametric signed-magnitude complexity dichotomy (`forall w >= 1`) for nonlinear masked and MPC primitives in **NIST FIPS 203 (ML-KEM, `q = 3329`)** and **NIST HQC-128 / HQC-192 / HQC-256**.
 

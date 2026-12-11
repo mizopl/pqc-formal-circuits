@@ -8,6 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0006-0288-4294"
     affiliation: "Independent Researcher"
 repository-code: "https://github.com/mizopl/pqc-formal-circuits"
+doi: "10.5281/zenodo.25104437"
 url: "https://github.com/mizopl/we-star"
 license: MIT
 version: 1.0.0
