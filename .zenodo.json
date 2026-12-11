@@ -1,0 +1,37 @@
+{
+  "title": "pqc-formal-circuits: Formally Verified XAG Boolean Circuits, Bristol Fashion Netlists, and Exact Complexity Dichotomy for NIST FIPS 203 (ML-KEM) and HQC (v1.0.0)",
+  "upload_type": "software",
+  "description": "Sixteen machine-verified (Lean 4.36.0, zero Mathlib, 0 sorryAx, 0 native_decide, 0 ofReduceBool) low-AND and low-AND-depth Boolean XAG circuits for NIST FIPS 203 (ML-KEM, q=3329) and NIST HQC-128/192/256 nonlinear masked/MPC primitives, exported in JSON, Bristol Fashion (MP-SPDZ), Verilog-2001, and constant-time branchless C99, together with 44 Lean 4 headline theorems establishing exact MC=10 and AD=4 for ML-KEM Compress_1 on [0,3328] and a universal parametric signed-magnitude multiplicative complexity dichotomy (forall w >= 1: MC(|t|>p)=MC(cmp_tour)=w vs MC(|t|>=p)>=2w and MC(|a|>|b|)>=2w+1).",
+  "creators": [
+    {
+      "name": "we* (@mizopl)",
+      "orcid": "0009-0006-0288-4294"
+    }
+  ],
+  "license": "MIT",
+  "version": "1.0.0",
+  "keywords": [
+    "post-quantum cryptography",
+    "ML-KEM",
+    "FIPS 203",
+    "HQC",
+    "multiplicative complexity",
+    "Boolean circuits",
+    "Bristol Fashion",
+    "MPC",
+    "side-channel masking",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mizopl/pqc-formal-circuits",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/mizopl/we-star",
+      "relation": "isPartOf",
+      "scheme": "url"
+    }
+  ]
+}

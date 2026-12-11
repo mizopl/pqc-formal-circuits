@@ -1,0 +1,38 @@
+name: Verify Circuits & Lean 4
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify SHA256SUMS integrity
+        run: sha256sum -c SHA256SUMS
+
+      - name: Install elan and pinned Lean 4.36.0 toolchain
+        working-directory: lean4_certs
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          TOOLCHAIN="$(tr -d '[:space:]' < lean-toolchain)"
+          elan toolchain install "$TOOLCHAIN"
+          elan default "$TOOLCHAIN"
+          lean --version
+          lake --version
+
+      - name: Run full verification suite (JSON, Bristol Fashion, --corrupt, C99 KAT, Lean 4 + leanchecker)
+        run: |
+          command -v cc >/dev/null 2>&1
+          command -v lake >/dev/null 2>&1
+          chmod +x verify_all.sh
+          ./verify_all.sh

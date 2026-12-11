@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+lean4_certs/.lake/
+.DS_Store

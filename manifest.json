@@ -1,0 +1,178 @@
+[
+  {
+    "name": "mlkem_compress1_and10_ad8",
+    "spec": "compress1_strict",
+    "n_in": 12,
+    "n_out": 1,
+    "and_count": 10,
+    "and_depth": 8,
+    "xor_count": 7,
+    "total_gates": 26,
+    "note": "strict [0,4095] & careset [0,3328]; MC=10 exact"
+  },
+  {
+    "name": "mlkem_compress1_and11_ad4",
+    "spec": "compress1_careset",
+    "n_in": 12,
+    "n_out": 1,
+    "and_count": 11,
+    "and_depth": 4,
+    "xor_count": 53,
+    "total_gates": 71,
+    "note": "careset [0,3328]; AD=4 exact"
+  },
+  {
+    "name": "mlkem_compress1_strict_and11_ad5",
+    "spec": "compress1_strict",
+    "n_in": 12,
+    "n_out": 1,
+    "and_count": 11,
+    "and_depth": 5,
+    "xor_count": 29,
+    "total_gates": 47,
+    "note": "strict [0,4095]"
+  },
+  {
+    "name": "mlkem_compress4_and28_ad17",
+    "spec": "compress4_careset",
+    "n_in": 12,
+    "n_out": 4,
+    "and_count": 28,
+    "and_depth": 17,
+    "xor_count": 78,
+    "total_gates": 123,
+    "note": "careset [0,3328]"
+  },
+  {
+    "name": "mlkem_compress4_and50_ad6",
+    "spec": "compress4_careset",
+    "n_in": 12,
+    "n_out": 4,
+    "and_count": 50,
+    "and_depth": 6,
+    "xor_count": 83,
+    "total_gates": 145,
+    "note": "careset [0,3328]"
+  },
+  {
+    "name": "mlkem_compress5_and29_ad17",
+    "spec": "compress5_careset",
+    "n_in": 12,
+    "n_out": 5,
+    "and_count": 29,
+    "and_depth": 17,
+    "xor_count": 79,
+    "total_gates": 126,
+    "note": "careset [0,3328]"
+  },
+  {
+    "name": "mlkem_compress5_and51_ad6",
+    "spec": "compress5_careset",
+    "n_in": 12,
+    "n_out": 5,
+    "and_count": 51,
+    "and_depth": 6,
+    "xor_count": 95,
+    "total_gates": 160,
+    "note": "careset [0,3328]"
+  },
+  {
+    "name": "mlkem_mod3329_sub13_and31_ad5",
+    "spec": "mod3329_sub13_careset",
+    "n_in": 13,
+    "n_out": 12,
+    "and_count": 31,
+    "and_depth": 5,
+    "xor_count": 17,
+    "total_gates": 59,
+    "note": "careset [0,6657]"
+  },
+  {
+    "name": "hqc_rm17_abs_gt_and9_ad9",
+    "spec": "hqc_rm17_abs_gt",
+    "n_in": 19,
+    "n_out": 1,
+    "and_count": 9,
+    "and_depth": 9,
+    "xor_count": 34,
+    "total_gates": 52,
+    "note": "all 2^19=524,288 inputs; MC=9 exact"
+  },
+  {
+    "name": "hqc_rm17_abs_gt_and23_ad4",
+    "spec": "hqc_rm17_abs_gt",
+    "n_in": 19,
+    "n_out": 1,
+    "and_count": 23,
+    "and_depth": 4,
+    "xor_count": 26,
+    "total_gates": 58,
+    "note": "all 2^19=524,288 inputs; AD=4 exact"
+  },
+  {
+    "name": "hqc_mod17669_u16_and45_ad18",
+    "spec": "hqc_mod17669_u16",
+    "n_in": 16,
+    "n_out": 15,
+    "and_count": 45,
+    "and_depth": 18,
+    "xor_count": 83,
+    "total_gates": 141,
+    "note": "all 2^16=65,536 inputs"
+  },
+  {
+    "name": "hqc_mod17669_u16_and62_ad8",
+    "spec": "hqc_mod17669_u16",
+    "n_in": 16,
+    "n_out": 15,
+    "and_count": 62,
+    "and_depth": 8,
+    "xor_count": 81,
+    "total_gates": 156,
+    "note": "all 2^16=65,536 inputs"
+  },
+  {
+    "name": "hqc128_rm17_cmp_tour_and9_ad9",
+    "spec": "hqc128_rm17_cmp_tour",
+    "n_in": 20,
+    "n_out": 1,
+    "and_count": 9,
+    "and_depth": 9,
+    "xor_count": 43,
+    "total_gates": 61,
+    "note": "all 2^20=1,048,576 signed pairs; MC=9 exact"
+  },
+  {
+    "name": "hqc128_rm17_cmp_tour_and22_ad4",
+    "spec": "hqc128_rm17_cmp_tour",
+    "n_in": 20,
+    "n_out": 1,
+    "and_count": 22,
+    "and_depth": 4,
+    "xor_count": 35,
+    "total_gates": 66,
+    "note": "all 2^20=1,048,576 signed pairs; AD=4 exact"
+  },
+  {
+    "name": "hqc192_rm17_cmp_tour_and10_ad10",
+    "spec": "hqc192_rm17_cmp_tour",
+    "n_in": 22,
+    "n_out": 1,
+    "and_count": 10,
+    "and_depth": 10,
+    "xor_count": 48,
+    "total_gates": 68,
+    "note": "all 2^22=4,194,304 signed pairs (HQC-192/256); MC=10 exact"
+  },
+  {
+    "name": "hqc192_rm17_cmp_tour_and25_ad4",
+    "spec": "hqc192_rm17_cmp_tour",
+    "n_in": 22,
+    "n_out": 1,
+    "and_count": 25,
+    "and_depth": 4,
+    "xor_count": 39,
+    "total_gates": 74,
+    "note": "all 2^22=4,194,304 signed pairs (HQC-192/256); AD=4 exact"
+  }
+]

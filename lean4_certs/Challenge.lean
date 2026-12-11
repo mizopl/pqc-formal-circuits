@@ -1,0 +1,49 @@
+import PqcCircuits.Statements
+import PqcCircuits
+
+open PqcCircuits.Statements
+
+theorem compress1_opt_and10_wf : Thm_compress1_opt_and10_wf := PqcCircuits.compress1_opt_and10_wf
+theorem compress1_opt_and10_careset : Thm_compress1_opt_and10_careset := PqcCircuits.compress1_opt_and10_careset
+theorem compress1_opt_and10_strict : Thm_compress1_opt_and10_strict := PqcCircuits.compress1_opt_and10_strict
+theorem compress1_ad4_wf : Thm_compress1_ad4_wf := PqcCircuits.compress1_ad4_wf
+theorem compress1_ad4_careset : Thm_compress1_ad4_careset := PqcCircuits.compress1_ad4_careset
+theorem compress1_strict_and11_ad5_wf : Thm_compress1_strict_and11_ad5_wf := PqcCircuits.compress1_strict_and11_ad5_wf
+theorem compress1_strict_and11_ad5 : Thm_compress1_strict_and11_ad5 := PqcCircuits.compress1_strict_and11_ad5
+theorem compress1_half_cube_odd_weight : Thm_compress1_half_cube_odd_weight := PqcCircuits.compress1_half_cube_odd_weight
+theorem compress1_exact_lower_bounds : Thm_compress1_exact_lower_bounds := PqcCircuits.compress1_exact_lower_bounds
+theorem compress4_and28_wf : Thm_compress4_and28_wf := PqcCircuits.compress4_and28_wf
+theorem compress4_and28_careset : Thm_compress4_and28_careset := PqcCircuits.compress4_and28_careset
+theorem compress5_and29_wf : Thm_compress5_and29_wf := PqcCircuits.compress5_and29_wf
+theorem compress5_and29_careset : Thm_compress5_and29_careset := PqcCircuits.compress5_and29_careset
+theorem compress4_ad6_wf : Thm_compress4_ad6_wf := PqcCircuits.compress4_ad6_wf
+theorem compress4_ad6_careset : Thm_compress4_ad6_careset := PqcCircuits.compress4_ad6_careset
+theorem compress5_ad6_wf : Thm_compress5_ad6_wf := PqcCircuits.compress5_ad6_wf
+theorem compress5_ad6_careset : Thm_compress5_ad6_careset := PqcCircuits.compress5_ad6_careset
+theorem mod3329_sub13_ad5_wf : Thm_mod3329_sub13_ad5_wf := PqcCircuits.mod3329_sub13_ad5_wf
+theorem mod3329_sub13_ad5_careset : Thm_mod3329_sub13_ad5_careset := PqcCircuits.mod3329_sub13_ad5_careset
+theorem compress4_factored_barrett : Thm_compress4_factored_barrett := PqcCircuits.compress4_factored_barrett
+theorem compress5_factored_barrett : Thm_compress5_factored_barrett := PqcCircuits.compress5_factored_barrett
+theorem hqc_rm17_abs_gt_and9_wf : Thm_hqc_rm17_abs_gt_and9_wf := PqcCircuits.HqcProofs.hqc_rm17_abs_gt_and9_wf
+theorem hqc_rm17_abs_gt_and9_exact : Thm_hqc_rm17_abs_gt_and9_exact := PqcCircuits.HqcProofs.hqc_rm17_abs_gt_and9_exact
+theorem hqc_rm17_abs_gt_ad4_wf : Thm_hqc_rm17_abs_gt_ad4_wf := PqcCircuits.HqcProofs.hqc_rm17_abs_gt_ad4_wf
+theorem hqc_rm17_abs_gt_ad4_exact : Thm_hqc_rm17_abs_gt_ad4_exact := PqcCircuits.HqcProofs.hqc_rm17_abs_gt_ad4_exact
+theorem hqc_mod17669_and45_wf : Thm_hqc_mod17669_and45_wf := PqcCircuits.HqcProofs.hqc_mod17669_and45_wf
+theorem hqc_mod17669_and45_exact : Thm_hqc_mod17669_and45_exact := PqcCircuits.HqcProofs.hqc_mod17669_and45_exact
+theorem hqc_mod17669_ad8_wf : Thm_hqc_mod17669_ad8_wf := PqcCircuits.HqcProofs.hqc_mod17669_ad8_wf
+theorem hqc_mod17669_ad8_exact : Thm_hqc_mod17669_ad8_exact := PqcCircuits.HqcProofs.hqc_mod17669_ad8_exact
+theorem signed_abs_gt_exact_mc : Thm_signed_abs_gt_exact_mc := PqcCircuits.Dichotomy.signed_abs_gt_exact_mc
+theorem signed_abs_cmp_tour_exact_mc : Thm_signed_abs_cmp_tour_exact_mc := PqcCircuits.Dichotomy.signed_abs_cmp_tour_exact_mc
+theorem signed_abs_ge_lower_bound : Thm_signed_abs_ge_lower_bound := PqcCircuits.Dichotomy.signed_abs_ge_lower_bound
+theorem signed_abs_gt_signed_lower_bound : Thm_signed_abs_gt_signed_lower_bound := PqcCircuits.Dichotomy.signed_abs_gt_signed_lower_bound
+theorem signed_abs_ge_signed_lower_bound : Thm_signed_abs_ge_signed_lower_bound := PqcCircuits.Dichotomy.signed_abs_ge_signed_lower_bound
+theorem cmp_tour_order_and_ties : Thm_cmp_tour_order_and_ties := PqcCircuits.Dichotomy.cmp_tour_order_and_ties
+theorem cmp_tour_tournament_sound : Thm_cmp_tour_tournament_sound := PqcCircuits.Dichotomy.cmp_tour_tournament_sound
+theorem hqc128_cmp_tour_and9_wf : Thm_hqc128_cmp_tour_and9_wf := PqcCircuits.Dichotomy.hqc128_cmp_tour_and9_wf
+theorem hqc128_cmp_tour_and9_exact : Thm_hqc128_cmp_tour_and9_exact := PqcCircuits.Dichotomy.hqc128_cmp_tour_and9_exact
+theorem hqc128_cmp_tour_ad4_wf : Thm_hqc128_cmp_tour_ad4_wf := PqcCircuits.Dichotomy.hqc128_cmp_tour_ad4_wf
+theorem hqc128_cmp_tour_ad4_exact : Thm_hqc128_cmp_tour_ad4_exact := PqcCircuits.Dichotomy.hqc128_cmp_tour_ad4_exact
+theorem hqc192_cmp_tour_and10_wf : Thm_hqc192_cmp_tour_and10_wf := PqcCircuits.Dichotomy.hqc192_cmp_tour_and10_wf
+theorem hqc192_cmp_tour_and10_exact : Thm_hqc192_cmp_tour_and10_exact := PqcCircuits.Dichotomy.hqc192_cmp_tour_and10_exact
+theorem hqc192_cmp_tour_ad4_wf : Thm_hqc192_cmp_tour_ad4_wf := PqcCircuits.Dichotomy.hqc192_cmp_tour_ad4_wf
+theorem hqc192_cmp_tour_ad4_exact : Thm_hqc192_cmp_tour_ad4_exact := PqcCircuits.Dichotomy.hqc192_cmp_tour_ad4_exact

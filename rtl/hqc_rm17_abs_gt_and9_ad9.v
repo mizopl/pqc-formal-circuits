@@ -1,0 +1,81 @@
+// hqc_rm17_abs_gt_and9_ad9.v — Synthesizable XAG Boolean Circuit (9 AND, AD=9, 34 XOR, 52 total gates)
+// Domain: all 2^19=524,288 inputs; MC=9 exact
+// Formally verified in pure-kernel Lean 4.36.0 (0 sorryAx, 0 custom axioms). MIT License.
+module hqc_rm17_abs_gt_and9_ad9 (
+    input  wire [18:0] x,
+    output wire [0:0] y
+);
+    wire [70:0] w;
+    assign w[0] = x[0];
+    assign w[1] = x[1];
+    assign w[2] = x[2];
+    assign w[3] = x[3];
+    assign w[4] = x[4];
+    assign w[5] = x[5];
+    assign w[6] = x[6];
+    assign w[7] = x[7];
+    assign w[8] = x[8];
+    assign w[9] = x[9];
+    assign w[10] = x[10];
+    assign w[11] = x[11];
+    assign w[12] = x[12];
+    assign w[13] = x[13];
+    assign w[14] = x[14];
+    assign w[15] = x[15];
+    assign w[16] = x[16];
+    assign w[17] = x[17];
+    assign w[18] = x[18];
+    assign w[19] = w[1] ^ w[9];
+    assign w[20] = w[2] ^ w[9];
+    assign w[21] = w[3] ^ w[9];
+    assign w[22] = w[4] ^ w[9];
+    assign w[23] = w[5] ^ w[9];
+    assign w[24] = w[6] ^ w[9];
+    assign w[25] = w[7] ^ w[9];
+    assign w[26] = w[8] ^ w[9];
+    assign w[27] = ~w[10];
+    assign w[28] = ~w[11];
+    assign w[29] = ~w[12];
+    assign w[30] = ~w[13];
+    assign w[31] = ~w[14];
+    assign w[32] = ~w[15];
+    assign w[33] = ~w[16];
+    assign w[34] = ~w[17];
+    assign w[35] = ~w[18];
+    assign w[36] = w[9] ^ w[27];
+    assign w[37] = w[0] & w[36];
+    assign w[38] = w[9] ^ w[37];
+    assign w[39] = w[19] ^ w[38];
+    assign w[40] = w[28] ^ w[38];
+    assign w[41] = w[39] & w[40];
+    assign w[42] = w[38] ^ w[41];
+    assign w[43] = w[20] ^ w[42];
+    assign w[44] = w[29] ^ w[42];
+    assign w[45] = w[43] & w[44];
+    assign w[46] = w[42] ^ w[45];
+    assign w[47] = w[21] ^ w[46];
+    assign w[48] = w[30] ^ w[46];
+    assign w[49] = w[47] & w[48];
+    assign w[50] = w[46] ^ w[49];
+    assign w[51] = w[22] ^ w[50];
+    assign w[52] = w[31] ^ w[50];
+    assign w[53] = w[51] & w[52];
+    assign w[54] = w[50] ^ w[53];
+    assign w[55] = w[23] ^ w[54];
+    assign w[56] = w[32] ^ w[54];
+    assign w[57] = w[55] & w[56];
+    assign w[58] = w[54] ^ w[57];
+    assign w[59] = w[24] ^ w[58];
+    assign w[60] = w[33] ^ w[58];
+    assign w[61] = w[59] & w[60];
+    assign w[62] = w[58] ^ w[61];
+    assign w[63] = w[25] ^ w[62];
+    assign w[64] = w[34] ^ w[62];
+    assign w[65] = w[63] & w[64];
+    assign w[66] = w[62] ^ w[65];
+    assign w[67] = w[26] ^ w[66];
+    assign w[68] = w[35] ^ w[66];
+    assign w[69] = w[67] & w[68];
+    assign w[70] = w[66] ^ w[69];
+    assign y[0] = w[70];
+endmodule

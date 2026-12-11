@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "pqc-formal-circuits: Formally Verified XAG Boolean Circuits and Exact Signed-Magnitude Complexity Dichotomy for NIST FIPS 203 (ML-KEM) and HQC"
+message: "If you use these circuits, Bristol Fashion netlists, Verilog/C99 modules, or Lean 4 theorems, please cite this software package."
+type: software
+authors:
+  - family-names: "mizopl"
+    alias: "we*"
+    orcid: "https://orcid.org/0009-0006-0288-4294"
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/mizopl/pqc-formal-circuits"
+url: "https://github.com/mizopl/we-star"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-11
+keywords:
+  - post-quantum cryptography
+  - ML-KEM
+  - FIPS 203
+  - HQC
+  - multiplicative complexity
+  - Boolean circuits
+  - Bristol Fashion
+  - MPC
+  - hardware masking
+  - Lean 4
