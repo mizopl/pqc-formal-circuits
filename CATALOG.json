@@ -1,0 +1,1429 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "https://github.com/mizopl/pqc-formal-circuits",
+  "concept_doi": "10.5281/zenodo.25104437",
+  "version_doi": "10.5281/zenodo.25104438",
+  "license": "MIT",
+  "author_orcid": "0009-0006-0288-4294",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_dependency": false,
+  "limitations": [
+    "Boolean XAG model only (AND, XOR, NOT after A2B conversion); not directly comparable to arithmetic-domain pre-shifts prior to A2B.",
+    "Combinational netlists only; physical FPGA/ASIC probing security requires inserting glitch-resistant masking gadgets (HPC2/DOM/PINI) and fresh randomness registers.",
+    "Exact tie-breaking caveat (cmp_tour): on exact ties |a|=|b| with b<0, cmp_tour selects a (positive beats negative), whereas NIST HQC reference C uses strict > (lowest index wins). Theorem signed_abs_gt_signed_lower_bound proves relaxing exact tie-breaking is mathematically necessary to cross the 2w+1 AND-gate barrier.",
+    "hqc_mod17669 covers fixed modulus 17669 only (not variable-modulus Fisher-Yates mod (n-i)).",
+    "Falsified negative result: radix-256 seam decomposition targeting <=19 AND, AD<=6 for mod3329_sub13 is UNSAT."
+  ],
+  "verifiers": {
+    "all_in_one": "./verify_all.sh",
+    "json_xag": "python3 verify_all_circuits.py",
+    "json_xag_corrupt_decoy": "python3 verify_all_circuits.py --corrupt",
+    "bristol_fashion": "python3 verify_bristol_fashion.py",
+    "bristol_fashion_corrupt_decoy": "python3 verify_bristol_fashion.py --corrupt",
+    "lean4_build_and_checker": "cd lean4_certs && lake build PqcCircuits Challenge AuditAxioms"
+  },
+  "summary_counts": {
+    "circuits": 16,
+    "formats_per_circuit": 4,
+    "lean_theorems_declared": 185,
+    "headline_theorems_in_challenge": 44,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "circuits": [
+    {
+      "name": "mlkem_compress1_and10_ad8",
+      "spec": "compress1_strict",
+      "n_in": 12,
+      "n_out": 1,
+      "and_count": 10,
+      "and_depth": 8,
+      "xor_count": 7,
+      "total_gates": 26,
+      "note": "strict [0,4095] & careset [0,3328]; MC=10 exact",
+      "formats": {
+        "json": {
+          "path": "circuits/mlkem_compress1_and10_ad8.json",
+          "sha256": "b7d3ea4f94108abbffdd1b4e5bae3fa7c69c493569cca17e5e1388b39c6ef3ce"
+        },
+        "bristol_fashion": {
+          "path": "bristol_fashion/mlkem_compress1_and10_ad8.txt",
+          "sha256": "b118ff5473f4adf6149149207731f3d1645a6f8598dd74ee803c2b2753c617c5"
+        },
+        "verilog_2001": {
+          "path": "rtl/mlkem_compress1_and10_ad8.v",
+          "sha256": "5384fc3dff27b26d108d472a25b6a81c9d6405422d09545e3e6106c6e83a4648"
+        },
+        "c99_header": {
+          "path": "c99/pqc_circuits.h",
+          "sha256": "172799466f9268448ad209b9df9c05bd71071a5f097f23a450c91069dd7123db"
+        }
+      }
+    },
+    {
+      "name": "mlkem_compress1_and11_ad4",
+      "spec": "compress1_careset",
+      "n_in": 12,
+      "n_out": 1,
+      "and_count": 11,
+      "and_depth": 4,
+      "xor_count": 53,
+      "total_gates": 71,
+      "note": "careset [0,3328]; AD=4 exact",
+      "formats": {
+        "json": {
+          "path": "circuits/mlkem_compress1_and11_ad4.json",
+          "sha256": "939b7e867da8fc8b82a3e6f7779bf303678fda37b43273431d000082e7dac89d"
+        },
+        "bristol_fashion": {
+          "path": "bristol_fashion/mlkem_compress1_and11_ad4.txt",
+          "sha256": "92b7545b7afb6105a4392407e6e24b64944b82b4fa69b6706ed9b70ded5d982e"
+        },
+        "verilog_2001": {
+          "path": "rtl/mlkem_compress1_and11_ad4.v",
+          "sha256": "33a7e5d16765146188d97d334ad0b77b0b5b89217f5f2c98fc4e516d3b0739a3"
+        },
+        "c99_header": {
+          "path": "c99/pqc_circuits.h",
+          "sha256": "172799466f9268448ad209b9df9c05bd71071a5f097f23a450c91069dd7123db"
+        }
+      }
+    },
+    {
+      "name": "mlkem_compress1_strict_and11_ad5",
+      "spec": "compress1_strict",
+      "n_in": 12,
+      "n_out": 1,
+      "and_count": 11,
+      "and_depth": 5,
+      "xor_count": 29,
+      "total_gates": 47,
+      "note": "strict [0,4095]",
+      "formats": {
+        "json": {
+          "path": "circuits/mlkem_compress1_strict_and11_ad5.json",
+          "sha256": "608568085695655e4831bc080c87584eb08115a699fe498b6761b05980ff37d9"
+        },
+        "bristol_fashion": {
+          "path": "bristol_fashion/mlkem_compress1_strict_and11_ad5.txt",
+          "sha256": "ffe4c8d3b0212b3599348f443e5836e66d9143417abf928bd9245939af7c1e85"
+        },
+        "verilog_2001": {
+          "path": "rtl/mlkem_compress1_strict_and11_ad5.v",
+          "sha256": "453ebecb1ff796aae1f0bcf9c26915490c76bee10e83a6881351cde4f9e97db7"
+        },
+        "c99_header": {
+          "path": "c99/pqc_circuits.h",
+          "sha256": "172799466f9268448ad209b9df9c05bd71071a5f097f23a450c91069dd7123db"
+        }
+      }
+    },
+    {
+      "name": "mlkem_compress4_and28_ad17",
+      "spec": "compress4_careset",
+      "n_in": 12,
+      "n_out": 4,
+      "and_count": 28,
+      "and_depth": 17,
+      "xor_count": 78,
+      "total_gates": 123,
+      "note": "careset [0,3328]",
+      "formats": {
+        "json": {
+          "path": "circuits/mlkem_compress4_and28_ad17.json",
+          "sha256": "7189ed2a47e75b702675c3a59384f4ad6e0cfb4ddab75d691ed322bb5daba513"
+        },
+        "bristol_fashion": {
+          "path": "bristol_fashion/mlkem_compress4_and28_ad17.txt",
+          "sha256": "b97d2c5d9d2ffaa860ff4730f33f65f2d2ed9350030d27bb3dea42df18ac69e9"
+        },
+        "verilog_2001": {
+          "path": "rtl/mlkem_compress4_and28_ad17.v",
+          "sha256": "ba3e374e79c257248917411bd1a8038ca4bd1078c1d16712c6e41975f05e3f74"
+        },
+        "c99_header": {
+          "path": "c99/pqc_circuits.h",
+          "sha256": "172799466f9268448ad209b9df9c05bd71071a5f097f23a450c91069dd7123db"
+        }
+      }
+    },
+    {
+      "name": "mlkem_compress4_and50_ad6",
+      "spec": "compress4_careset",
+      "n_in": 12,
+      "n_out": 4,
+      "and_count": 50,
+      "and_depth": 6,
+      "xor_count": 83,
+      "total_gates": 145,
+      "note": "careset [0,3328]",
+      "formats": {
+        "json": {
+          "path": "circuits/mlkem_compress4_and50_ad6.json",
+          "sha256": "ed35e8567efd9216ec1e9431377c04dd5cc33346b46756da7dd80ebd663d98cf"
+        },
+        "bristol_fashion": {
+          "path": "bristol_fashion/mlkem_compress4_and50_ad6.txt",
+          "sha256": "fabb764ea9dfc03c4e49efa169b56957d011bca67c161dcfedbc884afc210037"
+        },
+        "verilog_2001": {
+          "path": "rtl/mlkem_compress4_and50_ad6.v",
+          "sha256": "0e331ff258576f4cd08959ca60173a738b895393c6fe87d8d311db9ba7a6fdb7"
+        },
+        "c99_header": {
+          "path": "c99/pqc_circuits.h",
+          "sha256": "172799466f9268448ad209b9df9c05bd71071a5f097f23a450c91069dd7123db"
+        }
+      }
+    },
+    {
+      "name": "mlkem_compress5_and29_ad17",
+      "spec": "compress5_careset",
+      "n_in": 12,
+      "n_out": 5,
+      "and_count": 29,
+      "and_depth": 17,
+      "xor_count": 79,
+      "total_gates": 126,
+      "note": "careset [0,3328]",
+      "formats": {
+        "json": {
+          "path": "circuits/mlkem_compress5_and29_ad17.json",
+          "sha256": "c8032bbbc576ef04e0aeeede4f50cedb6e230d3cc5ab535e1cf136b3a8ea5b82"
+        },
+        "bristol_fashion": {
+          "path": "bristol_fashion/mlkem_compress5_and29_ad17.txt",
+          "sha256": "809b21b8941f8c130a83fd0a26a9a91611bc4d2d6d8b033540569ec2d8b76e1a"
+        },
+        "verilog_2001": {
+          "path": "rtl/mlkem_compress5_and29_ad17.v",
+          "sha256": "547f7376c999f1f6d7cc3fd44754e9c64b84f35d3966a9f42fe41de5bbc4af17"
+        },
+        "c99_header": {
+          "path": "c99/pqc_circuits.h",
+          "sha256": "172799466f9268448ad209b9df9c05bd71071a5f097f23a450c91069dd7123db"
+        }
+      }
+    },
+    {
+      "name": "mlkem_compress5_and51_ad6",
+      "spec": "compress5_careset",
+      "n_in": 12,
+      "n_out": 5,
+      "and_count": 51,
+      "and_depth": 6,
+      "xor_count": 95,
+      "total_gates": 160,
+      "note": "careset [0,3328]",
+      "formats": {
+        "json": {
+          "path": "circuits/mlkem_compress5_and51_ad6.json",
+          "sha256": "3968b9df3a2beaed9ace103965831c4b09954b1968c387de4a084f83dbb591c0"
+        },
+        "bristol_fashion": {
+          "path": "bristol_fashion/mlkem_compress5_and51_ad6.txt",
+          "sha256": "42e9b2bada1136224a6b9ac8f5c52c12503a9a4c79fa33d2552b770bc7c532b1"
+        },
+        "verilog_2001": {
+          "path": "rtl/mlkem_compress5_and51_ad6.v",
+          "sha256": "5a345d6a66819abc8c7d032413aecbf489d0375242d834425bf74378fc5bdbc0"
+        },
+        "c99_header": {
+          "path": "c99/pqc_circuits.h",
+          "sha256": "172799466f9268448ad209b9df9c05bd71071a5f097f23a450c91069dd7123db"
+        }
+      }
+    },
+    {
+      "name": "mlkem_mod3329_sub13_and31_ad5",
+      "spec": "mod3329_sub13_careset",
+      "n_in": 13,
+      "n_out": 12,
+      "and_count": 31,
+      "and_depth": 5,
+      "xor_count": 17,
+      "total_gates": 59,
+      "note": "careset [0,6657]",
+      "formats": {
+        "json": {
+          "path": "circuits/mlkem_mod3329_sub13_and31_ad5.json",
+          "sha256": "e69490b0aed3e309874993d14a0ab7ab78cbbe43dedc440e100ca21fcecdad61"
+        },
+        "bristol_fashion": {
+          "path": "bristol_fashion/mlkem_mod3329_sub13_and31_ad5.txt",
+          "sha256": "aad8f9f88f7c46cb47916e54d788842147e79b74f21593f45d09cd330e2fa2cb"
+        },
+        "verilog_2001": {
+          "path": "rtl/mlkem_mod3329_sub13_and31_ad5.v",
+          "sha256": "699c41a3896874b298fb686ee1d8274b750c0c356ecc67f5ef2c7f59aaf46ed7"
+        },
+        "c99_header": {
+          "path": "c99/pqc_circuits.h",
+          "sha256": "172799466f9268448ad209b9df9c05bd71071a5f097f23a450c91069dd7123db"
+        }
+      }
+    },
+    {
+      "name": "hqc_rm17_abs_gt_and9_ad9",
+      "spec": "hqc_rm17_abs_gt",
+      "n_in": 19,
+      "n_out": 1,
+      "and_count": 9,
+      "and_depth": 9,
+      "xor_count": 34,
+      "total_gates": 52,
+      "note": "all 2^19=524,288 inputs; MC=9 exact",
+      "formats": {
+        "json": {
+          "path": "circuits/hqc_rm17_abs_gt_and9_ad9.json",
+          "sha256": "418447a9161fa3f84ac8b3543a802a07f0f106df0e80930d6b2d384f5d3d6e07"
+        },
+        "bristol_fashion": {
+          "path": "bristol_fashion/hqc_rm17_abs_gt_and9_ad9.txt",
+          "sha256": "f21524cbf3b244144fe8e926fa115f022fb4f6bda6ecd573abd9ebbc27b9b550"
+        },
+        "verilog_2001": {
+          "path": "rtl/hqc_rm17_abs_gt_and9_ad9.v",
+          "sha256": "de2e1aa52f2e6392d3ee036a2521cb17d467bed03501812dc908a304c63dd5ed"
+        },
+        "c99_header": {
+          "path": "c99/pqc_circuits.h",
+          "sha256": "172799466f9268448ad209b9df9c05bd71071a5f097f23a450c91069dd7123db"
+        }
+      }
+    },
+    {
+      "name": "hqc_rm17_abs_gt_and23_ad4",
+      "spec": "hqc_rm17_abs_gt",
+      "n_in": 19,
+      "n_out": 1,
+      "and_count": 23,
+      "and_depth": 4,
+      "xor_count": 26,
+      "total_gates": 58,
+      "note": "all 2^19=524,288 inputs; AD=4 exact",
+      "formats": {
+        "json": {
+          "path": "circuits/hqc_rm17_abs_gt_and23_ad4.json",
+          "sha256": "12d8182658cbdc4cd804e3fc4098b1e08f09bee18e2d14cc66e65e13383a294d"
+        },
+        "bristol_fashion": {
+          "path": "bristol_fashion/hqc_rm17_abs_gt_and23_ad4.txt",
+          "sha256": "b2efab57aae28e3e426e40aa6a586048cbbf72e70a44bc56079afc36c515d1a5"
+        },
+        "verilog_2001": {
+          "path": "rtl/hqc_rm17_abs_gt_and23_ad4.v",
+          "sha256": "3777881bfcd04d84bceb5a5f44ab09b91e59adb19b8180cc6f49589d86952fa7"
+        },
+        "c99_header": {
+          "path": "c99/pqc_circuits.h",
+          "sha256": "172799466f9268448ad209b9df9c05bd71071a5f097f23a450c91069dd7123db"
+        }
+      }
+    },
+    {
+      "name": "hqc_mod17669_u16_and45_ad18",
+      "spec": "hqc_mod17669_u16",
+      "n_in": 16,
+      "n_out": 15,
+      "and_count": 45,
+      "and_depth": 18,
+      "xor_count": 83,
+      "total_gates": 141,
+      "note": "all 2^16=65,536 inputs",
+      "formats": {
+        "json": {
+          "path": "circuits/hqc_mod17669_u16_and45_ad18.json",
+          "sha256": "2f366f0b087098b413e76d1919851668bec455bce4a97d171a95f142310cbb83"
+        },
+        "bristol_fashion": {
+          "path": "bristol_fashion/hqc_mod17669_u16_and45_ad18.txt",
+          "sha256": "3cbfe1d6d320492c3b7c2201df28c81adfadd3a4094a29936a8a5769635fc764"
+        },
+        "verilog_2001": {
+          "path": "rtl/hqc_mod17669_u16_and45_ad18.v",
+          "sha256": "e5791a30b209e1f987f3d76679f4ba7d3729bf65945b37b47c806058f49fd4b4"
+        },
+        "c99_header": {
+          "path": "c99/pqc_circuits.h",
+          "sha256": "172799466f9268448ad209b9df9c05bd71071a5f097f23a450c91069dd7123db"
+        }
+      }
+    },
+    {
+      "name": "hqc_mod17669_u16_and62_ad8",
+      "spec": "hqc_mod17669_u16",
+      "n_in": 16,
+      "n_out": 15,
+      "and_count": 62,
+      "and_depth": 8,
+      "xor_count": 81,
+      "total_gates": 156,
+      "note": "all 2^16=65,536 inputs",
+      "formats": {
+        "json": {
+          "path": "circuits/hqc_mod17669_u16_and62_ad8.json",
+          "sha256": "a8694f0836638676d6c893a88c3ec5d1cf20782d14f659efbac2996b43334571"
+        },
+        "bristol_fashion": {
+          "path": "bristol_fashion/hqc_mod17669_u16_and62_ad8.txt",
+          "sha256": "8aa144f656b11f76c6ded0b1b0e022a69c11ad5ec2353941ed93813c9d242c1d"
+        },
+        "verilog_2001": {
+          "path": "rtl/hqc_mod17669_u16_and62_ad8.v",
+          "sha256": "cd1a4302b7a58d7568a83d3baba7ee98d5a4af7f393ad0b39fb89c27531ad44b"
+        },
+        "c99_header": {
+          "path": "c99/pqc_circuits.h",
+          "sha256": "172799466f9268448ad209b9df9c05bd71071a5f097f23a450c91069dd7123db"
+        }
+      }
+    },
+    {
+      "name": "hqc128_rm17_cmp_tour_and9_ad9",
+      "spec": "hqc128_rm17_cmp_tour",
+      "n_in": 20,
+      "n_out": 1,
+      "and_count": 9,
+      "and_depth": 9,
+      "xor_count": 43,
+      "total_gates": 61,
+      "note": "all 2^20=1,048,576 signed pairs; MC=9 exact",
+      "formats": {
+        "json": {
+          "path": "circuits/hqc128_rm17_cmp_tour_and9_ad9.json",
+          "sha256": "67157fe8aee5c6cd9592e1affaa59224c798c7402c90f91051901b2ca2158198"
+        },
+        "bristol_fashion": {
+          "path": "bristol_fashion/hqc128_rm17_cmp_tour_and9_ad9.txt",
+          "sha256": "982ff70ba698105e53472c87badf6178d552f41fbe90047db91cc3fd86226fd0"
+        },
+        "verilog_2001": {
+          "path": "rtl/hqc128_rm17_cmp_tour_and9_ad9.v",
+          "sha256": "8035fd332103f09ae1641a6238e56dc83adef10991ec3c752b1d83a4e2ea6cbe"
+        },
+        "c99_header": {
+          "path": "c99/pqc_circuits.h",
+          "sha256": "172799466f9268448ad209b9df9c05bd71071a5f097f23a450c91069dd7123db"
+        }
+      }
+    },
+    {
+      "name": "hqc128_rm17_cmp_tour_and22_ad4",
+      "spec": "hqc128_rm17_cmp_tour",
+      "n_in": 20,
+      "n_out": 1,
+      "and_count": 22,
+      "and_depth": 4,
+      "xor_count": 35,
+      "total_gates": 66,
+      "note": "all 2^20=1,048,576 signed pairs; AD=4 exact",
+      "formats": {
+        "json": {
+          "path": "circuits/hqc128_rm17_cmp_tour_and22_ad4.json",
+          "sha256": "7f966ad06e1782816b57c62b127d021c981e21e8db52320f615f64291a36f8f7"
+        },
+        "bristol_fashion": {
+          "path": "bristol_fashion/hqc128_rm17_cmp_tour_and22_ad4.txt",
+          "sha256": "433e985ed654e51dd4ef280102fef7ae3201174cf6121556a33ead130a866d8d"
+        },
+        "verilog_2001": {
+          "path": "rtl/hqc128_rm17_cmp_tour_and22_ad4.v",
+          "sha256": "62f948e3ec62bf573bc30b82a6b8f092b9c009946b04ba6504ddca54c9861163"
+        },
+        "c99_header": {
+          "path": "c99/pqc_circuits.h",
+          "sha256": "172799466f9268448ad209b9df9c05bd71071a5f097f23a450c91069dd7123db"
+        }
+      }
+    },
+    {
+      "name": "hqc192_rm17_cmp_tour_and10_ad10",
+      "spec": "hqc192_rm17_cmp_tour",
+      "n_in": 22,
+      "n_out": 1,
+      "and_count": 10,
+      "and_depth": 10,
+      "xor_count": 48,
+      "total_gates": 68,
+      "note": "all 2^22=4,194,304 signed pairs (HQC-192/256); MC=10 exact",
+      "formats": {
+        "json": {
+          "path": "circuits/hqc192_rm17_cmp_tour_and10_ad10.json",
+          "sha256": "e668c08678825b49f9ce425764b238b69590cebe75df6a06d01c4fc423624bcb"
+        },
+        "bristol_fashion": {
+          "path": "bristol_fashion/hqc192_rm17_cmp_tour_and10_ad10.txt",
+          "sha256": "88e020928ba4c63cb35b64d89ade81a35feba4761c850025a331c91ce78ca583"
+        },
+        "verilog_2001": {
+          "path": "rtl/hqc192_rm17_cmp_tour_and10_ad10.v",
+          "sha256": "9865fc8447496c8e5587c3a1154f1714954d98cb342177f4e12bc92446cc9a9e"
+        },
+        "c99_header": {
+          "path": "c99/pqc_circuits.h",
+          "sha256": "172799466f9268448ad209b9df9c05bd71071a5f097f23a450c91069dd7123db"
+        }
+      }
+    },
+    {
+      "name": "hqc192_rm17_cmp_tour_and25_ad4",
+      "spec": "hqc192_rm17_cmp_tour",
+      "n_in": 22,
+      "n_out": 1,
+      "and_count": 25,
+      "and_depth": 4,
+      "xor_count": 39,
+      "total_gates": 74,
+      "note": "all 2^22=4,194,304 signed pairs (HQC-192/256); AD=4 exact",
+      "formats": {
+        "json": {
+          "path": "circuits/hqc192_rm17_cmp_tour_and25_ad4.json",
+          "sha256": "038afdbdb9c3df33fde09c9cb904cde1612c985279af329cb1764f8dabe991cd"
+        },
+        "bristol_fashion": {
+          "path": "bristol_fashion/hqc192_rm17_cmp_tour_and25_ad4.txt",
+          "sha256": "6d5c8750dca8d55ac25da62b1ce1b14107abf69f90abbec3ac0fec542770fac3"
+        },
+        "verilog_2001": {
+          "path": "rtl/hqc192_rm17_cmp_tour_and25_ad4.v",
+          "sha256": "99cf1587320a5a2477db6ad5e203042093db1c2ee436707814bf928038366ad7"
+        },
+        "c99_header": {
+          "path": "c99/pqc_circuits.h",
+          "sha256": "172799466f9268448ad209b9df9c05bd71071a5f097f23a450c91069dd7123db"
+        }
+      }
+    }
+  ],
+  "lean_theorems": [
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "xorIter_congr"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "xorIter_add"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "xorRange_eq_xorIter"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "xorIter_succ_left"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "xorIter_rev"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "xorRange_const"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "xorRange_eq_lo"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "xorRange_ne_zero"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "xorRange_split"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "xorRange_symm_cancel"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "testBit_mask"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "xor_div2"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "xor_mod2"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "add_xor_mask_eq"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "xor_mask_eq_sub"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "mask_xor_eq_sub"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "signedAbs_eq_u_add_s"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "signedAbsGt_iff_carry"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "cmp_tour_order_and_ties"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "cmp_tour_pair_le"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "tourFold_sound"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "tourPairRound_sound"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "cmp_tour_tournament_sound"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "signedAbs_symm"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "signed_abs_ge_lower_bound"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "signed_abs_gt_signed_lower_bound"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "signed_abs_ge_signed_lower_bound"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "signed_abs_gt_lower_bound"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "signed_abs_cmp_tour_lower_bound"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "testBit_eq_div_mod"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "carryRipple_eq_decide"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "carryRipple_congr"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "testBit_pack_lo"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "testBit_pack_hi"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "testBit_uA"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "testBit_not_uB"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "testBit_not_p"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "absGtGates_length"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "cmpTourGates_length"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "absGtGates_andCount"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "cmpTourGates_andCount"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "getD_push_lt'"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "getD_push_eq'"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "absGt_depths_aux"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "absGt_eval_aux"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "absGtGates_wf_aux"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "mkAbsGtRipple_props"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "cmpTour_depths_aux"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "cmpTour_eval_aux"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "cmpTourGates_wf_aux"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "mkCmpTourRipple_props"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "signed_abs_gt_exact_mc"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "signed_abs_cmp_tour_exact_mc"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "hqc128_cmp_tour_and9_wf"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "hqc128_cmp_tour_ad4_wf"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "hqc192_cmp_tour_and10_wf"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "hqc192_cmp_tour_ad4_wf"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "evalNat_single_out"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "foldl_stepBools_size"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "foldl_stepBools_lt"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "evalWires_in"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "evalWires_gate_general"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "evalWires_and"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "evalWires_xor"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "evalWires_not"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "carryRipple_cmpTour_spec"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "maj3_bit0_sym"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "gp_assoc"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "isGP_bit"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "isGP_comb"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "isGP_comb_lr"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "isGP_apply_comm"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "eval_hqc128_and9_core"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "hqc128_cmp_tour_and9_exact"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "eval_hqc128_ad4_core"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "hqc128_cmp_tour_ad4_exact"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "eval_hqc192_and10_core"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "hqc192_cmp_tour_and10_exact"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "eval_hqc192_ad4_core"
+    },
+    {
+      "module": "PqcCircuits.Dichotomy",
+      "file": "lean4_certs/PqcCircuits/Dichotomy.lean",
+      "name": "hqc192_cmp_tour_ad4_exact"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "inputMaskFast_lt"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "testBit_add_pow_of_lt_high"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "testBit_inputMaskFast"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "evalWiresBPFast_eq_evalWiresBP"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "evalWiresBPFast_sound"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "testBit_maj"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "testBit_sum"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "mod_pow_succ_decomp"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "testBit_bpCarryOut"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "testBit_bpSumBit"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "testBit_t_peak_lo"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "testBit_t_peak_hi"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "testBit_511_sub"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "testBit_bpAbsGt19"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "absGt_of_bp_eq"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "hqc_rm17_abs_gt_and9_wf"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "hqc_rm17_abs_gt_and9_exact"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "hqc_rm17_abs_gt_ad4_wf"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "hqc_rm17_abs_gt_ad4_exact"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "testBit_bpGeConst16"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "testBit_bpMod17669Bit"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "mod17669_of_bp_eq"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "hqc_mod17669_and45_wf"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "hqc_mod17669_and45_exact"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "hqc_mod17669_ad8_wf"
+    },
+    {
+      "module": "PqcCircuits.HqcProofs",
+      "file": "lean4_certs/PqcCircuits/HqcProofs.lean",
+      "name": "hqc_mod17669_ad8_exact"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "xorRange_xor"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "xorRange_congr"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "xorRange_shift"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "list_all_congr"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "shiftLeft_one_eq_pow"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "testBit_add_pow_of_lt"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "testBit_add_pow_of_gt"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "testBit_add_pow_ne"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "xorRange_monom_false"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "exists_missing_lt"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "HasDeg"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "HasDeg"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "HasDeg"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "HasDeg"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "HasDeg"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "HasDeg"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "HasDeg"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "getD_push_gen"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "getD_ofFn_lt"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "getD_ofFn_ge"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "evalWireFns_eq_aux"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "evalWireFns_eq"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "depth_deg_aux"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "wire_hasDeg_depth"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "getD_append_lt"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "getD_append_eq"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "InAffSpan"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "schnorr_mul_aff"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "filter_ne_length_lt"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "prodIdx_append_mem"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "schnorr_step"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "schnorr_fold_aux"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "inAffSpan_hasDeg"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "wire_hasDeg_andCount"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "foldl_even_add_mod2"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "list_range_succ_eq"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "evalNat_mod2_eq"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "foldl_max_ge_init"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "foldl_max_ge_mem"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "depth_out0_le_andDepth"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "const_wires_deg0"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "stepDepths_zero_preserved"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "circuit_lower_bounds_of_xorRange_true"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "compress1_half_cube_xorRange"
+    },
+    {
+      "module": "PqcCircuits.LowerBounds",
+      "file": "lean4_certs/PqcCircuits/LowerBounds.lean",
+      "name": "compress1_exact_lower_bounds"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "checkTree_sound"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "testBit_mkMaskTree"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "testBit_allOnes"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "getD_push_eq_aux"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "getD_ofFn_eq_aux"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "evalWiresBP_fold_sound"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "evalWiresBP_sound"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "check1BitBP_sound"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "checkDBitsBP_bit"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "foldl_bits_lt"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "testBit_add_pow_of_lt_val"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "foldl_bits_testBit"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "evalNat_eq_of_checkDBitsBP"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress1_opt_and10_wf"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress1_opt_and10_careset"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress1_opt_and10_strict"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress1_ad4_wf"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress1_ad4_careset"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress1_strict_and11_ad5_wf"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress1_strict_and11_ad5"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress1_half_cube_odd_weight"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress1_exact_lower_bounds"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress4_and28_wf"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress4_and28_careset"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress5_and29_wf"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress5_and29_careset"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress4_ad6_wf"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress4_ad6_careset"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress5_ad6_wf"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress5_ad6_careset"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "mod3329_sub13_ad5_wf"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "mod3329_sub13_ad5_careset"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress4_factored_barrett"
+    },
+    {
+      "module": "PqcCircuits.Proofs",
+      "file": "lean4_certs/PqcCircuits/Proofs.lean",
+      "name": "compress5_factored_barrett"
+    }
+  ]
+}

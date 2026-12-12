@@ -131,6 +131,7 @@ All 16 netlists in `bristol_fashion/*.txt` follow the standard Bristol Fashion f
 - `verify_all.sh`, `verify_all_circuits.py`, `verify_bristol_fashion.py`: Zero-dependency verification suite with `--corrupt` decoy gates.
 - `ci/verify.yml`: Ready-to-enable GitHub Actions CI workflow verifying `SHA256SUMS`, JSON + Bristol Fashion + `--corrupt`, `gcc` C99 KAT, and cold Lean `4.36.0` `lake build` + `leanchecker`.
 - `assets/`: Monochrome dark/light `Arbor Scientiae` Click-to-Lock spotlight and `we*` knowledge constellation SVGs.
+- `CATALOG.json`, `llms.txt`: Machine-readable index of all 16 circuits (4 formats + SHA-256 digests), 185 Lean 4 declarations, verifiers, and scope limitations for automated tooling and research agents.
 - `manifest.json`, `SHA256SUMS`, `CITATION.cff`, `.zenodo.json`, `LICENSE`.
 
 ---

@@ -1,0 +1,45 @@
+# mizopl/pqc-formal-circuits
+
+> Machine-verified minimal-AND Boolean XAG circuits (JSON, MP-SPDZ Bristol Fashion, Verilog-2001, constant-time branchless C99) and zero-Mathlib Lean 4.36.0 optimality and complexity-dichotomy proofs for NIST FIPS 203 (ML-KEM) and HQC primitives.
+
+- Repository: https://github.com/mizopl/pqc-formal-circuits
+- Zenodo Concept DOI: https://doi.org/10.5281/zenodo.25104437
+- License: MIT
+- Machine Index: ./CATALOG.json
+- One-Command Verifier: ./verify_all.sh
+
+## Scope & Limitations
+- Boolean XAG model only (post-A2B); no arithmetic pre-shifts.
+- Combinational netlists only; FPGA/ASIC masking requires external glitch-resistant gadgets (HPC2/DOM/PINI) and registers.
+- HQC cmp_tour preserves exact tournament max |x| (cmp_tour_tournament_sound), but breaks exact ties |a|=|b| with b<0 toward a rather than NIST C strict > (proved necessary by signed_abs_gt_signed_lower_bound: MC(|a|>|b|) >= 2w+1).
+- hqc_mod17669 covers fixed modulus 17669 only.
+- Documented negative result: radix-256 seam targeting <=19 AND, AD<=6 for mod3329_sub13 is SAT-UNSAT.
+
+## Key Files
+- ./CATALOG.json: Full machine-readable catalog of all 16 circuits, SHA-256 digests, formats, and Lean 4 theorems.
+- ./manifest.json: Compact gate/depth table for all 16 circuits.
+- ./bristol_fashion/: 16 MP-SPDZ Bristol Fashion netlists.
+- ./rtl/: 16 combinational Verilog-2001 netlists.
+- ./c99/pqc_circuits.h: Branchless constant-time C99 implementations + exhaustive KAT runner (c99/test_kat_c99.c).
+- ./lean4_certs/PqcCircuits/Statements.lean: Zero-import Lean 4.36.0 TCB specifications.
+- ./lean4_certs/PqcCircuits/LowerBounds.lean: Exact MC=10 and AD=4 lower bounds for ML-KEM Compress_1 on [0, 3328].
+- ./lean4_certs/PqcCircuits/Dichotomy.lean: Universal forall w>=1 signed-magnitude MC dichotomy (w vs 2w and 2w+1).
+- ./verify_all_circuits.py & ./verify_bristol_fashion.py: Zero-dependency bit-parallel verifiers with --corrupt negative controls.
+
+## Circuits (16)
+- mlkem_compress1_and10_ad8: 12in -> 1out | AND=10 AD=8 XOR=7 TOT=26 | strict [0,4095] & careset [0,3328]; MC=10 exact
+- mlkem_compress1_and11_ad4: 12in -> 1out | AND=11 AD=4 XOR=53 TOT=71 | careset [0,3328]; AD=4 exact
+- mlkem_compress1_strict_and11_ad5: 12in -> 1out | AND=11 AD=5 XOR=29 TOT=47 | strict [0,4095]
+- mlkem_compress4_and28_ad17: 12in -> 4out | AND=28 AD=17 XOR=78 TOT=123 | careset [0,3328]
+- mlkem_compress4_and50_ad6: 12in -> 4out | AND=50 AD=6 XOR=83 TOT=145 | careset [0,3328]
+- mlkem_compress5_and29_ad17: 12in -> 5out | AND=29 AD=17 XOR=79 TOT=126 | careset [0,3328]
+- mlkem_compress5_and51_ad6: 12in -> 5out | AND=51 AD=6 XOR=95 TOT=160 | careset [0,3328]
+- mlkem_mod3329_sub13_and31_ad5: 13in -> 12out | AND=31 AD=5 XOR=17 TOT=59 | careset [0,6657]
+- hqc_rm17_abs_gt_and9_ad9: 19in -> 1out | AND=9 AD=9 XOR=34 TOT=52 | all 2^19=524,288 inputs; MC=9 exact
+- hqc_rm17_abs_gt_and23_ad4: 19in -> 1out | AND=23 AD=4 XOR=26 TOT=58 | all 2^19=524,288 inputs; AD=4 exact
+- hqc_mod17669_u16_and45_ad18: 16in -> 15out | AND=45 AD=18 XOR=83 TOT=141 | all 2^16=65,536 inputs
+- hqc_mod17669_u16_and62_ad8: 16in -> 15out | AND=62 AD=8 XOR=81 TOT=156 | all 2^16=65,536 inputs
+- hqc128_rm17_cmp_tour_and9_ad9: 20in -> 1out | AND=9 AD=9 XOR=43 TOT=61 | all 2^20=1,048,576 signed pairs; MC=9 exact
+- hqc128_rm17_cmp_tour_and22_ad4: 20in -> 1out | AND=22 AD=4 XOR=35 TOT=66 | all 2^20=1,048,576 signed pairs; AD=4 exact
+- hqc192_rm17_cmp_tour_and10_ad10: 22in -> 1out | AND=10 AD=10 XOR=48 TOT=68 | all 2^22=4,194,304 signed pairs (HQC-192/256); MC=10 exact
+- hqc192_rm17_cmp_tour_and25_ad4: 22in -> 1out | AND=25 AD=4 XOR=39 TOT=74 | all 2^22=4,194,304 signed pairs (HQC-192/256); AD=4 exact
