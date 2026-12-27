@@ -52,30 +52,6 @@ This runs six checks from scratch:
 
 ---
 
-## Campaign Reasoning Tree & Knowledge Constellation
-
-<p align="center">
-  <a href="./assets/arbor_spotlight_pqc_dark.svg">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/arbor_spotlight_pqc_dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/arbor_spotlight_pqc_light.svg">
-      <img alt="Arbor Scientiae spotlight for PQC Formal Circuits (ML-KEM & HQC)" src="./assets/arbor_spotlight_pqc_dark.svg" width="100%">
-    </picture>
-  </a>
-  <br>
-  <sub><b>Arbor Scientiae Spotlight (Click-to-Lock):</b> <code>pqc-formal-circuits</code> inside the public <code>v1 -> v26</code> research tree (<a href="./assets/arbor_spotlight_pqc_dark.svg">dark</a> · <a href="./assets/arbor_spotlight_pqc_light.svg">light</a>).</sub>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/we_star_constellation_dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/we_star_constellation_light.svg">
-    <img alt="we* Knowledge Constellation pointing to lean4_certs/PqcCircuits/Statements.lean" src="./assets/we_star_constellation_dark.svg" width="74%">
-  </picture>
-</p>
-
----
-
 ## Certified Circuits Summary (16 Circuits, 44 Lean 4 Headline Theorems)
 
 | Primitive | Domain | Circuit Name | `AND` | `AD` | Same-Harness Baseline | Delta | Lean 4 Theorem |
@@ -130,10 +106,9 @@ All 16 netlists in `bristol_fashion/*.txt` follow the standard Bristol Fashion f
 - `lean4_certs/`: Zero-Mathlib Lean `4.36.0` proofs (`PqcCircuits/Statements.lean`, `Proofs.lean`, `LowerBounds.lean`, `HqcProofs.lean`, `Dichotomy.lean`, `Challenge.lean`, `AuditAxioms.lean`, `comparator.json`).
 - `verify_all.sh`, `verify_all_circuits.py`, `verify_bristol_fashion.py`: Zero-dependency verification suite with `--corrupt` decoy gates.
 - `.github/workflows/verify.yml`: GitHub Actions CI workflow verifying `SHA256SUMS`, JSON + Bristol Fashion + `--corrupt`, `gcc` C99 KAT, and cold Lean `4.36.0` `lake build` + `leanchecker`.
-- `assets/`: Monochrome dark/light `Arbor Scientiae` Click-to-Lock spotlight and `we*` knowledge constellation SVGs.
 - `CATALOG.json`, `llms.txt`: Machine-readable index of all 16 circuits (4 formats + SHA-256 digests), 185 Lean 4 declarations, verifiers, and scope limitations for automated tooling and research agents.
 - `manifest.json`, `SHA256SUMS`, `CITATION.cff`, `.zenodo.json`, `LICENSE`.
 
 ---
 
-*Engineered & verified by **we\*** (PROOFER v26 powered by Gemini + @mizopl).*
+*Engineered & verified by **we\*** (`@mizopl` + Gemini coding agents).*
