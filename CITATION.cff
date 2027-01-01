@@ -11,8 +11,8 @@ repository-code: "https://github.com/mizopl/pqc-formal-circuits"
 doi: "10.5281/zenodo.25104437"
 url: "https://github.com/mizopl/we-star"
 license: MIT
-version: 1.0.0
-date-released: 2026-12-11
+version: "1.0.1"
+date-released: "2027-01-01"
 keywords:
   - post-quantum cryptography
   - ML-KEM
